@@ -5,14 +5,16 @@ without re-deriving anything. **Verify live state before trusting any
 value below** — tunnel hostnames rotate, the sandbox freezes between
 turns, and this document is a snapshot.
 
-**Status (2026-12-27 20:10Z):** v1 bones BUILT on `feature/mcp-bones`
-(`bridge_mcp.py` stdlib MCP server, `jarvis_loop.py`, `test_bones.py`
-23/23 hermetic PASS, loopback integration vs real server+agent+
-fake adb PASS, harness RSS ~22–30MB). **Not yet merged to `main`.**
-Remaining acceptance: physical S21 test — restart bridge (§10) +
-held-open re-pair, then exercise tree/tap_element/screenshot via MCP
-*here in Arena* (§8 testing split), then merge. Heavier tools only
-after the bones merge.
+**Status (2026-12-27 20:18Z):** v1 bones built on `feature/mcp-bones`;
+**physical S21 MCP test PASS** — bridge restarted 20:14Z (fresh tunnel
+hostnames), re-paired 20:17:55Z (same phone label, new token), then via
+`bridge_mcp` tools: shell identity `SM-G998U`/14/34 in 1.4s, UI tree
+11 nodes / 8.3KB raw XML in 3.7s, tap-by-text `ESC` exact-bounds tap,
+HOME key, screenshots 176KB (home) / 287KB (Termux) in ~1.6–2.0s,
+status clean. On top of hermetic 23/23 + loopback integration PASS.
+Merged to local `main` 2026-12-27; GitHub push to pocket-jarvis
+pending (user/other session). Heavier tools only after the bones
+are pushed/reviewed there.
 
 ---
 
