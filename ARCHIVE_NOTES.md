@@ -37,6 +37,14 @@ than waiting for cloudflared's internal re-registration.
   harness used for all automated validation.
 - `PHONE_SETUP.md` — setup, pairing, supervision, troubleshooting,
   revocation, and limitations.
+- `HANDOFF.md` — full takeover context for a fresh agent session:
+  live state, API reference, runbook, pitfalls, and the agreed
+  low-resource Jarvis/MCP v1 spec. **Start there.**
+- `termux-setup.sh`, `termux-user.properties`, `termux-config/` —
+  Termux configuration installer + generated/user properties.
+- `.gitignore` — secrets/live-state exclusions for the git repo
+  (the repo itself lives in the workspace; a portable bundle export
+  is kept alongside this archive).
 
 ## Deliberately NOT included (secrets and live state)
 
@@ -65,10 +73,20 @@ ACK delivery 3/3, crash-resume 3/3, supervised churn 10/10,
 sequential commands 20/20, all six command types, and tunnel
 self-heal after a hostname change (no re-pairing).
 
-Physical Galaxy S24 Ultra pairing is **not yet complete**. The Arena
-sandbox freezes between turns, which kills the tunnel connections, so
-pairing must be done during a held-open turn: the user replies
-"ready", the assistant mints a fresh code, re-registers the tunnels,
-then holds the session open (~15 min) while the user pastes the
-bootstrap command from `./bridge.sh phone` into Termux. Once paired,
-the phone agent auto-reconnects whenever the sandbox wakes.
+Physical pairing is **complete and verified twice over**: Galaxy
+S24 Ultra (`SM-S928U`) paired 2026-12-27 18:05Z and re-paired 18:18Z
+with the screenshot-size fix (shell, keys, launches, taps/swipes and
+multi-MB screenshots all verified; two Random Dice 2 Co-op matches
+driven end-to-end). It was then deliberately retired — a Galaxy S21
+Ultra (`SM-G998U`, Android 14) paired at 19:01Z, was Termux-configured
+with the user's own `termux.properties`, and the S24's sessions were
+revoked with the targeted per-phone revoke. See `HANDOFF.md` §2/§12.
+
+The Arena sandbox still freezes between turns, killing tunnel edges
+(HTTP 530 for ~1 min after wake, then watchdogs recover). Any future
+pairing must be done during a held-open turn: mint a fresh code with
+`./bridge.sh phone`, present the QR, and hold the session open while
+the user pastes the bootstrap command into Termux. Once paired, the
+phone agent auto-reconnects whenever the sandbox wakes, and after
+Termux is fully closed/reopened its `.bashrc` auto-start relaunches
+the agent.
