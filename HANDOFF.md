@@ -5,8 +5,14 @@ without re-deriving anything. **Verify live state before trusting any
 value below** — tunnel hostnames rotate, the sandbox freezes between
 turns, and this document is a snapshot.
 
-**Next task:** build the bare-bones Jarvis/MCP layer on a feature branch
-(spec in §9), test it, merge. Heavier tools only after the bones work.
+**Status (2026-12-27 20:10Z):** v1 bones BUILT on `feature/mcp-bones`
+(`bridge_mcp.py` stdlib MCP server, `jarvis_loop.py`, `test_bones.py`
+23/23 hermetic PASS, loopback integration vs real server+agent+
+fake adb PASS, harness RSS ~22–30MB). **Not yet merged to `main`.**
+Remaining acceptance: physical S21 test — restart bridge (§10) +
+held-open re-pair, then exercise tree/tap_element/screenshot via MCP
+*here in Arena* (§8 testing split), then merge. Heavier tools only
+after the bones merge.
 
 ---
 
@@ -43,7 +49,7 @@ the `.bashrc` auto-start relaunches the agent within seconds (§5).
 | Server | `python3 server.py` in `/home/user/bridge` (restart via §10) |
 | Tunnels | HTTP/2 + QUIC Cloudflare quick tunnels, both published to the discovery topic; phone tries QUIC first. Hostnames rotate on restart — read `TUNNEL_URL` / `TUNNEL_URL_QUIC`, don't hardcode |
 | Dropbox archive | `/arena/server side adb bridge` — refreshed 19:24Z (server.py, bridge.sh, pair_qr.py, PHONE_SETUP.md, termux-setup.sh, termux-user.properties, termux-config/*) |
-| Repo bundle | `bridge-repo-2026-12-27.bundle` in the same Dropbox folder (full git history, tracked files only — no secrets) |
+| Repo bundle | `pocket-jarvis-2026-12-27.bundle` in the same Dropbox folder (full git history incl. `feature/mcp-bones`, tracked files only — no secrets). Supersedes the earlier `bridge-repo-2026-12-27.bundle`. Push with `git push <url> main feature/mcp-bones` + tag `baseline-2026-12-27`. |
 
 ## 3. Architecture
 
@@ -164,7 +170,7 @@ Bridge CLI equivalents in `bridge.sh` (tokens read from `./TOKEN`).
   connector; **never** sync a `.git/` directory through Dropbox).
 - No GitHub connector available to the agent; the repo bundle in Dropbox is the
   off-box backup. Restore anywhere:
-  `git clone bridge-repo-2026-12-27.bundle bridge && cd bridge` ← tracked files
+  `git clone pocket-jarvis-2026-12-27.bundle bridge && cd bridge` ← tracked files
   only; then recreate secrets per `ARCHIVE_NOTES.md`, start tunnels + server,
   re-pair the phone with `./bridge.sh phone` (§10).
 
