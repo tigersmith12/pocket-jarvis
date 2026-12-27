@@ -44,7 +44,7 @@ the `.bashrc` auto-start relaunches the agent within seconds (§5).
 |---|---|
 | Active phone | Galaxy S21 Ultra `SM-G998U`, Android 14 (SDK 34), battery was 63% |
 | Active session | label `346a500dcb3d`, token tail `ec6994f4`, paired 19:01:17Z |
-| Shutdown | **2026-12-27 20:01Z, by user request:** queue cleared, S21 session revoked (`sessions: []`), `server.py` + both tunnel supervisors + cloudflared stopped (ports 8770/8771 closed). The bridge is DOWN until restarted per §10 — and the phone needs a **fresh pairing** (§10) because its session was revoked. Tunnel URL files on disk are stale leftovers; ignore until tunnels restart. |
+| Shutdown | **DOWN as of 2026-12-27 20:18Z.** Cycle: shut down 20:01Z (revoked), restarted 20:14Z for the physical MCP test (re-paired 20:17:55Z, tail `973b5026`, PASS — see Status), then shut down again 20:18Z: queue cleared, session revoked (`sessions: []`), server + both tunnel supervisors + cloudflared stopped, ports 8770/8771 closed. Restart per §10 + fresh pairing (§10) before any use. Tunnel URL files on disk are stale leftovers; ignore until tunnels restart. |
 | Main phone | Galaxy S24 Ultra `SM-S928U`, Android 17 — **revoked** (both sessions) on purpose |
 | Git | `main` @ `fed8d66` "Baseline: live S21 Ultra bridge (2026-12-27)", tag `baseline-2026-12-27`, clean tree |
 | GitHub | New repo **pocket-jarvis** created by the user 2026-12-27. Remote not yet added to this workspace copy (`git remote add origin <url>` when pushing). This repo + baseline tag is the canonical history being taken there. |
