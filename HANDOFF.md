@@ -38,6 +38,7 @@ the `.bashrc` auto-start relaunches the agent within seconds (§5).
 | Active session | label `346a500dcb3d`, token tail `ec6994f4`, paired 19:01:17Z |
 | Main phone | Galaxy S24 Ultra `SM-S928U`, Android 17 — **revoked** (both sessions) on purpose |
 | Git | `main` @ `fed8d66` "Baseline: live S21 Ultra bridge (2026-12-27)", tag `baseline-2026-12-27`, clean tree |
+| GitHub | New repo **pocket-jarvis** created by the user 2026-12-27. Remote not yet added to this workspace copy (`git remote add origin <url>` when pushing). This repo + baseline tag is the canonical history being taken there. |
 | Server | `python3 server.py` in `/home/user/bridge` (restart via §10) |
 | Tunnels | HTTP/2 + QUIC Cloudflare quick tunnels, both published to the discovery topic; phone tries QUIC first. Hostnames rotate on restart — read `TUNNEL_URL` / `TUNNEL_URL_QUIC`, don't hardcode |
 | Dropbox archive | `/arena/server side adb bridge` — refreshed 19:24Z (server.py, bridge.sh, pair_qr.py, PHONE_SETUP.md, termux-setup.sh, termux-user.properties, termux-config/*) |
@@ -241,7 +242,11 @@ Brain node (Pi4 / old laptop / spare phone / later always-on host):
 
 - Command queue is not client-routed: one actively polling phone at a time.
   Multi-phone routing = add `target` to exec/poll (labels are the natural key).
-- No GitHub remote (no connector); bundle + Dropbox is the backup story.
+- GitHub: the user created **pocket-jarvis** on 2026-12-27 as a NEW repo
+  (decided against merging onto any older repo). Arena has no GitHub
+  connector, so pushing is user-side (or via credentials the user later
+  provides). Until a remote is added in this workspace, the Dropbox
+  bundle (§2) is the off-box backup — refresh it after merges.
 
 ## 10. Runbook
 
