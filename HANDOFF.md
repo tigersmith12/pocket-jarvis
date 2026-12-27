@@ -248,6 +248,14 @@ Brain node (Pi4 / old laptop / spare phone / later always-on host):
   connector, so pushing is user-side (or via credentials the user later
   provides). Until a remote is added in this workspace, the Dropbox
   bundle (§2) is the off-box backup — refresh it after merges.
+- **Testing split (confirmed by user):** GitHub-side sessions cannot
+  reach/run Cloudflare tunnels, so they do code/docs/unit work only.
+  Anything needing the live bridge — server+tunnel integration, the
+  fake-phone harness, physical-phone tests — is tested **in the Arena
+  workspace** (this environment), on request ("test this here").
+  Flow: commit/push on the GitHub side → sync a checkout here → run
+  server/tunnels/tests here → report measured numbers back. Physical
+  tests additionally need the §10 restart + fresh pairing (held-open).
 
 ## 10. Runbook
 
