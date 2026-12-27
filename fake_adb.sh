@@ -33,6 +33,21 @@ case "${1:-}" in
     if [ "${1:-}" = "input" ]; then
       shift
       printf 'FAKE-INPUT %s\n' "$*"
+    elif printf '%s' "$*" | grep -q 'cat .*uidump'; then
+      # Serve a sample uiautomator hierarchy so bridge_mcp's tree
+      # parsing can be exercised end-to-end against the real agent.
+      cat <<'XML'
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" text="Pocket Jarvis" class="android.widget.TextView" clickable="false" enabled="true" bounds="[40,60][600,140]" />
+  <node index="1" text="Settings" class="android.widget.LinearLayout" clickable="true" enabled="true" bounds="[40,200][1030,300]" />
+  <node index="2" text="" content-desc="Search" class="android.widget.EditText" clickable="true" enabled="true" bounds="[40,340][1030,440]" />
+  <node index="3" text="OK" class="android.widget.Button" clickable="true" enabled="true" bounds="[40,500][300,600]" />
+  <node index="4" text="OK" class="android.widget.Button" clickable="true" enabled="true" bounds="[340,500][600,600]" />
+</hierarchy>
+XML
+    elif printf '%s' "$*" | grep -q 'uiautomator dump'; then
+      printf 'UI hierchary dumped to: /sdcard/uidump.xml\n'
     else
       printf 'FAKE-SHELL %s\n' "$*"
     fi
