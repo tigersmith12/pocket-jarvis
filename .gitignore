@@ -1,0 +1,22 @@
+# Secrets and live state — never commit these.
+# The bridge keeps working without them in git: they are generated on
+# the host (TOKEN/PROOF_KEY/topics) or minted at runtime (sessions,
+# tunnels, logs, shots). See PHONE_SETUP.md / ARCHIVE_NOTES.md.
+TOKEN
+PROOF_KEY
+PAIR_TOPIC
+NTFY_TOPIC
+sessions.json
+paircodes.json
+TUNNEL_URL
+TUNNEL_URL_QUIC
+
+# Runtime output
+*.log
+server.out
+__pycache__/
+shots/
+holdopen*.log
+*.bak.*
+termux.properties.bak.*
+.DS_Store
